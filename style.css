@@ -1,0 +1,416 @@
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background: #10070d;
+    color: #f6e7ed;
+    font-family: "Cormorant Garamond", serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================
+   FUNDO
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #2b101e 0%,
+            #160914 55%,
+            #09050a 100%
+        );
+}
+
+.glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.2;
+}
+
+.glow1 {
+    background: #a41442;
+    top: 10%;
+    left: -180px;
+}
+
+.glow2 {
+    background: #751c56;
+    bottom: -200px;
+    right: -150px;
+}
+
+#stars {
+    position: absolute;
+    inset: 0;
+}
+
+/* ESTRELAS */
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+
+    background: #fff;
+    border-radius: 50%;
+
+    opacity: 0.35;
+
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.5);
+    }
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 15px;
+}
+
+/* =========================
+   CARTA
+========================= */
+
+.letter {
+    width: 100%;
+    max-width: 650px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.heart {
+    color: #e78bb2;
+    font-size: 48px;
+    margin-bottom: 25px;
+
+    animation: heartbeat 3s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* TEXTO */
+
+.letter-text {
+    width: 100%;
+    max-width: 610px;
+
+    padding: 0 8px;
+
+    font-size: 26px;
+    line-height: 1.65;
+
+    text-align: center;
+
+    overflow-wrap: break-word;
+    word-break: normal;
+    white-space: pre-wrap;
+}
+
+.cursor {
+    display: inline-block;
+    color: #e78bb2;
+
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* =========================
+   BOTÃO
+========================= */
+
+.gift-button {
+    margin-top: 32px;
+
+    padding: 13px 28px;
+
+    border: 1px solid rgba(255, 180, 210, 0.5);
+    border-radius: 40px;
+
+    background: rgba(125, 25, 65, 0.2);
+
+    color: #ffe3ef;
+    font-size: 21px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity 1s,
+        transform 1s,
+        background 0.3s,
+        visibility 1s;
+
+    box-shadow: 0 0 25px rgba(180, 40, 100, 0.1);
+}
+
+.gift-button.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.gift-button:active {
+    transform: scale(0.96);
+}
+
+.gift-button:hover {
+    background: rgba(160, 30, 80, 0.4);
+}
+
+.gift-button span {
+    color: #ff9fc8;
+    margin-left: 5px;
+}
+
+.hint {
+    margin-top: 15px;
+
+    font-size: 17px;
+    font-style: italic;
+
+    color: #bfa4b3;
+
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.hint.visible {
+    opacity: 1;
+}
+
+/* =========================
+   CENA DO BUQUÊ
+========================= */
+
+.bouquet-scene {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+
+    transition: opacity 1.2s ease;
+
+    overflow: hidden;
+}
+
+.bouquet-scene.show {
+    opacity: 1;
+}
+
+#bouquetCanvas {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    inset: 0;
+
+    pointer-events: none;
+}
+
+/* TEXTO FINAL */
+
+.bouquet-message {
+    position: absolute;
+
+    bottom: 9%;
+
+    width: 100%;
+    padding: 0 20px;
+
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition:
+        opacity 2s,
+        transform 2s;
+}
+
+.bouquet-message.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.bouquet-message p {
+    font-family: "Great Vibes", cursive;
+    font-size: 36px;
+
+    color: #ffcada;
+
+    text-shadow: 0 0 20px rgba(255, 100, 160, 0.4);
+}
+
+.bouquet-message span {
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 19px;
+    color: #e9bdce;
+}
+
+/* BOTÃO RECOMEÇAR */
+
+#replayButton {
+    position: absolute;
+    bottom: 4%;
+
+    padding: 10px 22px;
+
+    border-radius: 30px;
+    border: 1px solid rgba(255, 180, 210, 0.3);
+
+    background: rgba(40, 10, 25, 0.5);
+
+    color: #f7dce8;
+
+    font-size: 16px;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 1s;
+}
+
+#replayButton.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 25px 0;
+    }
+
+    .letter {
+        width: 88%;
+    }
+
+    .heart {
+        font-size: 42px;
+        margin-bottom: 18px;
+    }
+
+    .letter-text {
+        width: 100%;
+
+        font-size: 22px;
+        line-height: 1.6;
+
+        padding: 0;
+    }
+
+    .gift-button {
+        font-size: 19px;
+        margin-top: 25px;
+    }
+
+    .hint {
+        font-size: 15px;
+    }
+
+    .bouquet-message p {
+        font-size: 32px;
+    }
+
+    .bouquet-message span {
+        font-size: 17px;
+    }
+}
+
+/* ANIMAÇÕES REDUZIDAS */
+
+@media (prefers-reduced-motion: reduce) {
+    .star,
+    .heart,
+    .cursor {
+        animation-duration: 5s;
+    }
+}
